@@ -1,66 +1,32 @@
-# raghav.kumar.singh — portfolio
+# raghav.kumar.singh, portfolio
 
-> Personal portfolio site for **Raghav Kumar Singh**, Backend Software Engineer specialising in Ruby on Rails, EV Charging Infrastructure, and Payment Systems.
+Scroll to drive an EV through Raghav's projects, click things to make them react, or press Play to take the wheel. Arrow keys or the Next button move from stop to stop.
 
-**Live:** https://19csd26.github.io/Raghav &nbsp;·&nbsp; **Vercel:** https://raghav-phi.vercel.app
+## See it on localhost
 
----
+Double-click `start.command`, or run:
 
-## Tech
+    node serve.mjs
 
-Pure HTML · CSS · Vanilla JS — zero dependencies, zero build step.
+It opens http://localhost:5173 (or the next free port). Nothing to install.
 
-| What | How |
-|------|-----|
-| Fonts | JetBrains Mono + Syne (Google Fonts) |
-| Styling | Inline CSS with custom properties |
-| Animations | CSS keyframes + IntersectionObserver |
-| Deployment | GitHub Pages + Vercel (static) |
+## Layout
 
----
+The top level is the built site, so GitHub Pages and Vercel can serve it as it is. The code is in `source/`:
 
-## Structure
+- `index.html`: all the text
+- `src/themes.ts`: colour themes. Add one and it appears in the switcher.
+- `src/world.ts`: the 3D world, one function per stop
+- `src/places.ts`: fun set pieces (duck, rocket, Ferris wheel, chai stall, train, balloons)
+- `src/playground.ts`: the drive-it-yourself park and its physics
+- `src/sound.ts`: synthesised sound effects, off by default
+- `src/main.ts`: scroll timeline, themes, controls, fallbacks
 
-```
-Raghav/
-├── index.html                  # entire site — single file
-├── img/
-│   ├── personal.jpg            # hero photo
-│   ├── favicon.png
-│   └── gallery/                # project screenshots
-├── raghav_kumar_singh_resume.pdf
-└── README.md
-```
+## Change something
 
----
+    cd source
+    npm install
+    npm run dev
+    npm run build     # writes source/dist/, then copy its contents to the top level
 
-## Sections
-
-- **Hero** — name, role, animated stat counters
-- **About** — bio + live Ruby code terminal block
-- **Skills** — OCPP/EV, Payments, API, Access Control, Observability, Billing Engine
-- **Experience** — tabbed: TruePower by JioThings / Education
-- **Projects** — 6 production systems with tech stack pills
-- **Stack** — full toolkit breakdown
-- **Contact** — form + social links
-
----
-
-## Local dev
-
-No build step needed — just open the file:
-
-```bash
-git clone https://github.com/19csd26/Raghav.git
-cd Raghav
-open index.html          # macOS
-# or: npx serve .        # any platform
-```
-
----
-
-## Contact
-
-**Raghav Kumar Singh** · Backend Software Engineer · Bengaluru, India
-
-[raghavkrsingh01@gmail.com](mailto:raghavkrsingh01@gmail.com) · [linkedin.com/in/raghavkrsingh](https://linkedin.com/in/raghavkrsingh) · [+91 6203929429](tel:+916203929429)
+Needs Node 20.19+ or 22.12+.
